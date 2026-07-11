@@ -1,21 +1,34 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite + Oxlint
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This template provides a minimal, high-performance setup to get React working in Vite with Hot Module Replacement (HMR) and instantaneous linting via Oxlint.
 
-Currently, two official plugins are available:
+## Available Vite Plugins
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Currently, two official plugins are available to handle React compilation:
+
+*   **[@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react):** Uses [Oxc](https://oxc.rs) for parsing and compilation.
+*   **[@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc):** Uses [SWC](https://swc.rs/) for heavily optimized, Rust-based builds.
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The React Compiler is **not** enabled by default in this template due to its current impact on development and build performance. 
 
-## Expanding the Oxlint configuration
+If your project requires it, you can manually enable it by following the [official React Compiler installation guide](https://react.dev/learn/react-compiler/installation).
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Expanding the Oxlint Configuration
 
-```json
+Oxlint provides incredibly fast linting out of the box. If you are developing a production application, we highly recommend enabling **type-aware lint rules** for stricter code quality checks.
+
+### 1. Install Required Packages
+Install the TypeScript integration for Oxlint (adjust the command based on your package manager):
+
+```bash
+npm install -D oxlint-tsgolint
+---
+2. Update Configuration
+Edit your .oxlintrc.json file to include the required plugins, enable type-awareness, and configure your base React rules:
+
+JSON
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
@@ -27,6 +40,7 @@ If you are developing a production application, we recommend enabling type-aware
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
   }
 }
-```
+Further Reading: For a complete list of supported rules and categories, refer to the Oxlint Rules Documentation.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Author
+Ayush Tiwari
