@@ -1,3 +1,4 @@
+```markdown
 # React + TypeScript + Vite + Oxlint
 
 This template provides a minimal, high-performance setup to get React working in Vite with Hot Module Replacement (HMR) and instantaneous linting via Oxlint.
@@ -24,11 +25,14 @@ Install the TypeScript integration for Oxlint (adjust the command based on your 
 
 ```bash
 npm install -D oxlint-tsgolint
----
-2. Update Configuration
-Edit your .oxlintrc.json file to include the required plugins, enable type-awareness, and configure your base React rules:
 
-JSON
+```
+
+### 2. Update Configuration
+
+Edit your `.oxlintrc.json` file to include the required plugins, enable type-awareness, and configure your base React rules:
+
+```json
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
@@ -40,7 +44,21 @@ JSON
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
   }
 }
-Further Reading: For a complete list of supported rules and categories, refer to the Oxlint Rules Documentation.
 
-Author
-Ayush Tiwari
+```
+
+> **Further Reading:** For a complete list of supported rules and categories, refer to the [Oxlint Rules Documentation](https://oxc.rs/docs/guide/usage/linter/rules).
+
+---
+
+## Author
+
+**Ayush Tiwari**
+
+*Artificial Intelligence Engineer*
+
+*Indian Institute of Technology (IIT) Guwahati*
+
+```
+
+```
