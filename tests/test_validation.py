@@ -68,6 +68,29 @@ def test_clean_repository_dataframe_handles_noise_and_duplicates() -> None:
     assert report.clamped_negative_cells == 1
 
 
+def test_clean_repository_dataframe_coerces_nonfinite_numbers() -> None:
+    raw = pd.DataFrame(
+        [
+            {
+                "repo_name": "org/inf",
+                "description": "edge case",
+                "language": "Python",
+                "stars": float("inf"),
+                "forks": float("-inf"),
+                "watchers": 10,
+                "open_issues": 0,
+                "size_kb": 100,
+                "created_at": "2024-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+            }
+        ]
+    )
+    cleaned, report = clean_repository_dataframe(raw)
+    assert cleaned.iloc[0]["stars"] == 0
+    assert cleaned.iloc[0]["forks"] == 0
+    assert report.coerced_numeric_cells == 2
+
+
 def test_load_and_clean_csv_missing_file(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         load_and_clean_csv(tmp_path / "nope.csv")

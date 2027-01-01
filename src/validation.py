@@ -87,10 +87,13 @@ def clean_repository_dataframe(df: pd.DataFrame) -> Tuple[pd.DataFrame, Validati
         report.missing_languages_filled = int(missing_lang.sum())
         cleaned["language"] = lang_str.mask(missing_lang, "Unknown")
 
-    # Coerce numeric fields and clamp negatives to 0
+    # Coerce numeric fields, treat non-finite values as invalid, and clamp negatives to 0
     for col in NUMERIC_COLUMNS:
         orig_na = cleaned[col].isna()
         numeric = pd.to_numeric(cleaned[col], errors="coerce")
+        nonfinite_mask = numeric.isin([float("inf"), float("-inf")])
+        if nonfinite_mask.any():
+            numeric = numeric.mask(nonfinite_mask)
         report.coerced_numeric_cells += int((numeric.isna() & ~orig_na).sum())
         neg_mask = numeric < 0
         report.clamped_negative_cells += int(neg_mask.sum())
