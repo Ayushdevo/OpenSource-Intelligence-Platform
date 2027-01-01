@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from datetime import datetime, timezone
+from numbers import Integral
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -152,8 +153,8 @@ def top_repositories(
     """Return the top ``n`` repositories sorted by ``by``."""
     if by not in df.columns:
         raise ValueError(f"Column {by!r} not found in dataset. Available: {', '.join(df.columns)}")
-    if n <= 0:
-        raise ValueError(f"n must be positive, got {n}")
+    if isinstance(n, bool) or not isinstance(n, Integral) or n <= 0:
+        raise ValueError(f"n must be a positive integer, got {n!r}")
     return df.sort_values(by, ascending=ascending).head(n).reset_index(drop=True)
 
 
@@ -292,6 +293,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.top <= 0:
+        print(f"Error: --top must be a positive integer, got {args.top}", file=sys.stderr)
+        return 1
 
     try:
         cleaned, report = load_and_clean_csv(args.input)
