@@ -91,6 +91,16 @@ def test_top_repositories_validation(sample_repos_df: pd.DataFrame) -> None:
         top_repositories(sample_repos_df, by="nonexistent")
     with pytest.raises(ValueError):
         top_repositories(sample_repos_df, by="stars", n=0)
+    with pytest.raises(ValueError):
+        top_repositories(sample_repos_df, by="stars", n=True)
+
+
+def test_cli_rejects_nonpositive_top(capsys) -> None:
+    from src.analyze import main
+
+    exit_code = main(["--top", "0"])
+    assert exit_code == 1
+    assert "--top must be a positive integer" in capsys.readouterr().err
 
 
 def test_language_distribution_and_summary_stats(
